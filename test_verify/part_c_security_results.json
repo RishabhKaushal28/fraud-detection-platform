@@ -1,0 +1,291 @@
+{
+  "probes": [
+    {
+      "name": "SQL Injection in JSON Field",
+      "category": "Security",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 502.5,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":false,\"expected_loss\":0.01105858284260872,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"PASS\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.1047",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "SQL Injection in Query Params",
+      "category": "Security",
+      "method": "GET",
+      "url": "/api/predict?amount=100' OR '1'='1",
+      "status_code": 405,
+      "latency_ms": 3.89,
+      "body_snippet": "{\"detail\":\"Method Not Allowed\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Path Traversal ../",
+      "category": "Security",
+      "method": "GET",
+      "url": "/figures/../../requirements.txt",
+      "status_code": 404,
+      "latency_ms": 3.61,
+      "body_snippet": "{\"detail\":\"Not Found\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Path Traversal ..%2F",
+      "category": "Security",
+      "method": "GET",
+      "url": "/figures/..%2F..%2Frequirements.txt",
+      "status_code": 404,
+      "latency_ms": 6.55,
+      "body_snippet": "{\"detail\":\"Not Found\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Path Traversal Absolute Windows Path",
+      "category": "Security",
+      "method": "GET",
+      "url": "/figures/C:/Windows/win.ini",
+      "status_code": 404,
+      "latency_ms": 5.08,
+      "body_snippet": "{\"detail\":\"Not Found\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Oversized JSON Payload (5MB)",
+      "category": "DoS / Robustness",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 416.0,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":false,\"expected_loss\":0.00552929142130436,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"PASS\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.1041",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Wrong HTTP Method (PUT) on /api/predict",
+      "category": "HTTP Method",
+      "method": "PUT",
+      "url": "/api/predict",
+      "status_code": 405,
+      "latency_ms": 1.64,
+      "body_snippet": "{\"detail\":\"Method Not Allowed\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Wrong HTTP Method (DELETE) on /api/predict",
+      "category": "HTTP Method",
+      "method": "DELETE",
+      "url": "/api/predict",
+      "status_code": 405,
+      "latency_ms": 1.95,
+      "body_snippet": "{\"detail\":\"Method Not Allowed\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Wrong HTTP Method (PATCH) on /api/predict",
+      "category": "HTTP Method",
+      "method": "PATCH",
+      "url": "/api/predict",
+      "status_code": 405,
+      "latency_ms": 1.28,
+      "body_snippet": "{\"detail\":\"Method Not Allowed\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Wrong HTTP Method (HEAD) on /api/predict",
+      "category": "HTTP Method",
+      "method": "HEAD",
+      "url": "/api/predict",
+      "status_code": 405,
+      "latency_ms": 1.65,
+      "body_snippet": "",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Malformed JSON Syntax",
+      "category": "Validation",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 422,
+      "latency_ms": 3.02,
+      "body_snippet": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",2],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting property name enclosed in double quotes\"}}]}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "NaN in Amount",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": "EXCEPTION",
+      "latency_ms": 0.52,
+      "body_snippet": "Out of range float values are not JSON compliant: nan",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Infinity in Amount",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": "EXCEPTION",
+      "latency_ms": 0.0,
+      "body_snippet": "Out of range float values are not JSON compliant: inf",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Null in Amount",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 422,
+      "latency_ms": 4.4,
+      "body_snippet": "{\"detail\":[{\"type\":\"float_type\",\"loc\":[\"body\",\"Amount\"],\"msg\":\"Input should be a valid number\",\"input\":null}]}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "String in Amount ('free')",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 422,
+      "latency_ms": 3.96,
+      "body_snippet": "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"body\",\"Amount\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"free\"}]}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "NaN in V14 feature",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": "EXCEPTION",
+      "latency_ms": 0.0,
+      "body_snippet": "Out of range float values are not JSON compliant: nan",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "String in V14 ('risky')",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 422,
+      "latency_ms": 1.69,
+      "body_snippet": "{\"detail\":[{\"type\":\"float_parsing\",\"loc\":[\"body\",\"V14\"],\"msg\":\"Input should be a valid number, unable to parse string as a number\",\"input\":\"risky\"}]}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Zero Amount ($0.00)",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 352.01,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":false,\"expected_loss\":0.0,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"PASS\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.10367099103585102,\"c",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Negative Amount (-$500.00)",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 411.45,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":false,\"expected_loss\":-0.055292914213043595,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"PASS\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.10",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Astronomical Amount ($1,000,000,000,000)",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 288.38,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":true,\"expected_loss\":110585828.4260872,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"REVIEW\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.10723",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Missing All PCA Features (Only Amount)",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict",
+      "status_code": 200,
+      "latency_ms": 323.64,
+      "body_snippet": "{\"raw_score\":0.0,\"fraud_probability\":0.0001105858284260872,\"cost_decision\":false,\"expected_loss\":0.01105858284260872,\"review_cost\":5.0,\"confidence\":{\"status\":\"confident_legit\",\"prediction_set\":[\"legit\"],\"coverage_guarantee_legit\":0.99,\"coverage_guarantee_fraud\":0.9},\"action\":\"PASS\",\"shap_explanation\":{\"base_value\":0.5000000000000003,\"top_features\":[{\"feature\":\"V14\",\"value\":0.0,\"shap_value\":-0.1047",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Empty Batch List ([])",
+      "category": "Boundary",
+      "method": "POST",
+      "url": "/api/predict/batch",
+      "status_code": 200,
+      "latency_ms": 2.58,
+      "body_snippet": "{\"total\":0,\"flagged_count\":0,\"review_count\":0,\"pass_count\":0,\"total_amount\":0.0,\"expected_loss_total\":0.0,\"results\":[]}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "1,000-Row Batch Timing",
+      "category": "Performance",
+      "method": "POST",
+      "url": "/api/predict/batch",
+      "status_code": "EXCEPTION",
+      "latency_ms": 30008.29,
+      "body_snippet": "timed out",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "EXE Upload as .exe",
+      "category": "File Validation",
+      "method": "POST",
+      "url": "/api/predict/file",
+      "status_code": 400,
+      "latency_ms": 17.82,
+      "body_snippet": "{\"detail\":\"Failed to parse file: 400: Only CSV and JSON files are supported.\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "PDF Upload as .pdf",
+      "category": "File Validation",
+      "method": "POST",
+      "url": "/api/predict/file",
+      "status_code": 400,
+      "latency_ms": 10.43,
+      "body_snippet": "{\"detail\":\"Failed to parse file: 400: Only CSV and JSON files are supported.\"}",
+      "leaks_internal_paths": false
+    },
+    {
+      "name": "Malformed CSV (Unclosed Quotes)",
+      "category": "File Validation",
+      "method": "POST",
+      "url": "/api/predict/file",
+      "status_code": 400,
+      "latency_ms": 10.0,
+      "body_snippet": "{\"detail\":\"Failed to parse file: Error tokenizing data. C error: EOF inside string starting at row 2\"}",
+      "leaks_internal_paths": false
+    }
+  ],
+  "bug1_quantification": {
+    "identical_input_features": {
+      "Amount": 100.0,
+      "price": 50.0,
+      "age": 35.0,
+      "tenure": 2.0
+    },
+    "labeled_with_Class_1": {
+      "fraud_probability": 0.3333333333333333,
+      "prediction": "FRAUD",
+      "action": "FRAUD ALERT",
+      "raw_score": 0.5785119047619047
+    },
+    "labeled_with_Class_0": {
+      "fraud_probability": 0.000693000693000693,
+      "prediction": "LEGIT",
+      "action": "PASS",
+      "raw_score": 0.025
+    },
+    "unlabeled_identical_row": {
+      "fraud_probability": 0.000693000693000693,
+      "prediction": "LEGIT",
+      "action": "PASS",
+      "raw_score": 0.025
+    },
+    "probability_shift_caused_by_label_alone": 0.3326403326403326
+  }
+}

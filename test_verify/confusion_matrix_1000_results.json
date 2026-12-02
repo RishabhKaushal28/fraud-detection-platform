@@ -1,0 +1,23 @@
+{
+  "n_samples": 1000,
+  "true_frauds": 71,
+  "true_legits": 929,
+  "prob_threshold_050": {
+    "TN": 929,
+    "FP": 0,
+    "FN": 15,
+    "TP": 56,
+    "precision": 1.0,
+    "recall": 0.7887323943661971,
+    "f1": 0.8818897637795275
+  },
+  "operational_action_review": {
+    "TN": 902,
+    "FP": 27,
+    "FN": 6,
+    "TP": 65,
+    "precision": 0.7065217391304348,
+    "recall": 0.9154929577464789,
+    "f1": 0.7975460122699386
+  }
+}

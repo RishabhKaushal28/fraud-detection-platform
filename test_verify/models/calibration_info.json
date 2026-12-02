@@ -1,0 +1,11 @@
+{
+  "calibration_method": "isotonic",
+  "review_cost": 5.0,
+  "decision_rule": "flag when calibrated_probability * amount > review_cost",
+  "brier_by_method": {
+    "none": 0.0005506385820864878,
+    "platt": 0.0004280167901143269,
+    "isotonic": 0.00040319070235969666
+  },
+  "created": "2026-11-14T10:29:07"
+}

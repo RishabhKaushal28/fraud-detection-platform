@@ -1,0 +1,6 @@
+strategy,flagged,caught_fraud,missed_fraud,false_alarms,review_cost_total,missed_loss,total_cost,saving_vs_no_system
+No system (all fraud missed),0,0,71,0,0.0,10637.21,10637.21,0.0
+Default 0.5 on raw scores,62,58,13,4,310.0,638.56,948.56,9688.65
+0.5 on calibrated probabilities,60,56,15,4,300.0,659.8199999999999,959.8199999999999,9677.39
+Best fixed threshold (tuned),61,57,14,4,305.0,640.78,945.78,9691.429999999998
+Cost-aware rule,87,36,35,51,435.0,657.5799999999999,1092.58,9544.63

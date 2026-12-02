@@ -1,0 +1,164 @@
+{
+  "confusion_matrix_50": {
+    "TN": 42484,
+    "FP": 4,
+    "FN": 15,
+    "TP": 56
+  },
+  "metrics_50": {
+    "precision": 0.9333333333333333,
+    "recall": 0.7887323943661971,
+    "f1": 0.8549618320610687
+  },
+  "confusion_matrix_review": {
+    "TN": 41232,
+    "FP": 1256,
+    "FN": 6,
+    "TP": 65
+  },
+  "metrics_review": {
+    "precision": 0.04920514761544285,
+    "recall": 0.9154929577464789,
+    "f1": 0.09339080459770115,
+    "review_workload_pct": 3.103926314058131,
+    "review_fee_total": 6605.0,
+    "missed_loss": 945.8,
+    "caught_value": 8294.87,
+    "net_savings": 1689.87
+  },
+  "bootstrap_95_ci": {
+    "recall_review": [
+      0.8474517419962335,
+      0.9737323491655969
+    ],
+    "precision_review": [
+      0.0378210900885847,
+      0.061080790668173776
+    ],
+    "pr_auc_raw": [
+      0.7347974649365856,
+      0.9079958870660729
+    ],
+    "conformal_fraud_cov": [
+      0.8450704225352113,
+      0.971830985915493
+    ],
+    "net_savings": [
+      -1955.1970000000008,
+      6391.288
+    ]
+  },
+  "binomial_hypothesis_test": {
+    "k_covered": 65,
+    "n_total_frauds": 71,
+    "p_value": 0.8432034311983114,
+    "statistically_distinguishable_from_90pct": false
+  },
+  "pr_auc_comparison": {
+    "raw_pr_auc": 0.8284734577802705,
+    "calib_pr_auc": 0.7816824659544387,
+    "explanation": "Calibrated PR-AUC (0.7817) is lower than Raw PR-AUC (0.8285) because Isotonic Regression is a piece-wise constant step function. By mapping continuous scores into flat constant bins (e.g. scores between 0.60 and 0.90 all mapped to 0.75), it collapses rank distinctiveness among high-scoring instances. Average Precision evaluates ranking order; tied predictions flatten the PR curve and lower PR-AUC, even though Brier and ECE improve."
+  },
+  "reliability_table_raw": [
+    {
+      "bin": "[0.00, 0.01)",
+      "count": 37169,
+      "mean_score": 0.0003636154113836309,
+      "obs_fraud_rate": 0.0001345207027361511,
+      "actual_frauds": 5
+    },
+    {
+      "bin": "[0.01, 0.05)",
+      "count": 4813,
+      "mean_score": 0.017330378376921945,
+      "obs_fraud_rate": 0.0006233118637024725,
+      "actual_frauds": 3
+    },
+    {
+      "bin": "[0.05, 0.10)",
+      "count": 359,
+      "mean_score": 0.06699338080900982,
+      "obs_fraud_rate": 0.0,
+      "actual_frauds": 0
+    },
+    {
+      "bin": "[0.10, 0.20)",
+      "count": 115,
+      "mean_score": 0.13259393851484536,
+      "obs_fraud_rate": 0.034782608695652174,
+      "actual_frauds": 4
+    },
+    {
+      "bin": "[0.20, 0.30)",
+      "count": 32,
+      "mean_score": 0.23661287959350166,
+      "obs_fraud_rate": 0.09375,
+      "actual_frauds": 3
+    },
+    {
+      "bin": "[0.30, 0.50)",
+      "count": 9,
+      "mean_score": 0.39385779606005217,
+      "obs_fraud_rate": 0.0,
+      "actual_frauds": 0
+    },
+    {
+      "bin": "[0.50, 0.70)",
+      "count": 2,
+      "mean_score": 0.6836624949124948,
+      "obs_fraud_rate": 0.0,
+      "actual_frauds": 0
+    },
+    {
+      "bin": "[0.70, 0.90)",
+      "count": 5,
+      "mean_score": 0.8054366666666667,
+      "obs_fraud_rate": 0.8,
+      "actual_frauds": 4
+    },
+    {
+      "bin": "[0.90, 1.00)",
+      "count": 55,
+      "mean_score": 0.9822617778946393,
+      "obs_fraud_rate": 0.9454545454545454,
+      "actual_frauds": 52
+    }
+  ],
+  "reliability_table_calib": [
+    {
+      "bin": "[0.00, 0.01)",
+      "count": 42452,
+      "mean_score": 0.00020885879531368727,
+      "obs_fraud_rate": 0.0002826721944784698,
+      "actual_frauds": 12
+    },
+    {
+      "bin": "[0.05, 0.10)",
+      "count": 45,
+      "mean_score": 0.0887421758741819,
+      "obs_fraud_rate": 0.06666666666666667,
+      "actual_frauds": 3
+    },
+    {
+      "bin": "[0.30, 0.50)",
+      "count": 2,
+      "mean_score": 0.3333333333333333,
+      "obs_fraud_rate": 0.0,
+      "actual_frauds": 0
+    },
+    {
+      "bin": "[0.70, 0.90)",
+      "count": 5,
+      "mean_score": 0.7777777777777778,
+      "obs_fraud_rate": 0.8,
+      "actual_frauds": 4
+    },
+    {
+      "bin": "[0.90, 1.00)",
+      "count": 55,
+      "mean_score": 1.0,
+      "obs_fraud_rate": 0.9454545454545454,
+      "actual_frauds": 52
+    }
+  ]
+}

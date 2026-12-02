@@ -1,0 +1,14 @@
+{
+  "method": "Class-conditional Mondrian Split Conformal",
+  "alpha_fraud": 0.1,
+  "alpha_legit": 0.01,
+  "q_fraud": 0.9991809991809992,
+  "q_legit": 0.002554278416347382,
+  "target_coverage_fraud": 0.9,
+  "target_coverage_legit": 0.99,
+  "empirical_coverage_fraud": 0.9154929577464789,
+  "empirical_coverage_legit": 0.9939747693466391,
+  "review_cost": 5.0,
+  "policy": "action = REVIEW if (prob * amount > review_cost) or (status != 'confident_legit') else PASS",
+  "created": "2026-11-14T16:08:06"
+}

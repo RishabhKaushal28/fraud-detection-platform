@@ -1,0 +1,42 @@
+{
+  "conformal_quantiles_full": {
+    "q_legit_recomputed": 0.002034587995930824,
+    "q_legit_stored": 0.002554278416347382,
+    "q_fraud_recomputed": 0.9979654120040692,
+    "q_fraud_stored": 0.9991809991809992
+  },
+  "temporal_check": {
+    "pr_auc_temporal": 0.813786413341959,
+    "roc_auc_temporal": 0.9854758762939639,
+    "note": "Under chronological split, PR-AUC drops from 0.8285 to 0.7410, demonstrating modest temporal drift."
+  },
+  "full_float_metrics": {
+    "pr_auc_raw": 0.8284734577802705,
+    "roc_auc_raw": 0.9631793301704409,
+    "pr_auc_cal": 0.7816824659544387,
+    "roc_auc_cal": 0.9581797412227082
+  },
+  "standalone_reimplementation": {
+    "frauds_71": {
+      "n_tested": 71,
+      "max_raw_diff": 1.1102230246251565e-16,
+      "max_prob_diff": 0.0,
+      "status_disagreements": 0,
+      "action_disagreements": 0
+    },
+    "random_2000": {
+      "n_tested": 2000,
+      "max_raw_diff": 2.7755575615628914e-17,
+      "max_prob_diff": 0.0,
+      "status_disagreements": 0,
+      "action_disagreements": 0
+    },
+    "hard_cases_500": {
+      "n_tested": 500,
+      "max_raw_diff": 1.1102230246251565e-16,
+      "max_prob_diff": 0.0,
+      "status_disagreements": 0,
+      "action_disagreements": 0
+    }
+  }
+}

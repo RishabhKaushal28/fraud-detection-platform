@@ -1,0 +1,2 @@
+dataset_split,rows,fraud_cases,pr_auc,roc_auc,f1,precision,recall,brier_raw,brier_calibrated,no_system_loss,cost_rule_net_cost,cost_rule_savings,conformal_cov_legit,conformal_cov_fraud,uncertain_cases,confident_fraud_cases,confident_legit_cases
+test,42559,71,0.8284734577802705,0.9631793301704408,0.8421052631578947,0.9032258064516129,0.7887323943661971,0.0006061304005774396,0.00044213033138986764,9240.67,3682.8,5557.87,0.9942336659762756,0.9154929577464789,1013,308,41238

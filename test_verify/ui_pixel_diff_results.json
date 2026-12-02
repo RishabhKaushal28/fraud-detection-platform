@@ -1,0 +1,44 @@
+[
+  {
+    "screen": "1_dashboard_landing.png",
+    "match_pct": 93.59,
+    "changed_pct": 6.41,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  },
+  {
+    "screen": "2_metrics_panel.png",
+    "match_pct": 93.6,
+    "changed_pct": 6.4,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  },
+  {
+    "screen": "3_model_comparison.png",
+    "match_pct": 100.0,
+    "changed_pct": 0.0,
+    "verdict": "MATCH (Identical Layout/Style)"
+  },
+  {
+    "screen": "4_single_txn_analyzed.png",
+    "match_pct": 76.38,
+    "changed_pct": 23.62,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  },
+  {
+    "screen": "5_file_audit_results.png",
+    "match_pct": 65.58,
+    "changed_pct": 34.42,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  },
+  {
+    "screen": "6_shap_tab.png",
+    "match_pct": 95.73,
+    "changed_pct": 4.27,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  },
+  {
+    "screen": "7_calibration_tab.png",
+    "match_pct": 95.85,
+    "changed_pct": 4.15,
+    "verdict": "INTENDED TEXT/METRIC DELTA"
+  }
+]
